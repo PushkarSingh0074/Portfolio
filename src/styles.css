@@ -1303,3 +1303,13 @@ p {
     transition: none;
   }
 }
+
+/* Sub-agent card inside a project (Cora inside Harvey) */
+.sub { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.sub-logo { width: 40px; height: 40px; border-radius: 9px; flex: none; }
+.sub-title { font-size: 14px; }
+.sub-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+.sub-text { font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+.sub-links { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; font-weight: 500; }
+.sub-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.sub-links a:hover { border-color: var(--ink); }

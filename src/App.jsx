@@ -164,6 +164,22 @@ function Project({ p, index }) {
             ))}
           </ul>
 
+          {p.sub && (
+            <div className="sub">
+              <img src={p.sub.logo} alt="" className="sub-logo" />
+              <div>
+                <p className="sub-title">
+                  <b>{p.sub.name}</b> <span>{p.sub.role}</span>
+                </p>
+                <p className="sub-text">{p.sub.text}</p>
+                <p className="sub-links">
+                  <a href={p.sub.live} target="_blank" rel="noreferrer">Live demo <Arrow /></a>
+                  <a href={p.sub.code} target="_blank" rel="noreferrer">Showcase <Arrow /></a>
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="project-actions">
             <button
               type="button"
