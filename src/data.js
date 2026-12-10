@@ -2,7 +2,7 @@ import visionShot from "./assets/visionassist.png";
 import harveyShot from "./assets/harvey.png";
 import genesisShot from "./assets/genesis.png";
 import preppilotShot from "./assets/preppilot.png";
-import coraLogo from "./assets/cora.svg";
+import coraLogo from "./assets/cora.png";
 
 // ---------------------------------------------------------------------------
 // All portfolio content lives in this file. Empty links are hidden
