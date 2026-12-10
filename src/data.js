@@ -2,7 +2,6 @@ import visionShot from "./assets/visionassist.png";
 import harveyShot from "./assets/harvey.png";
 import genesisShot from "./assets/genesis.png";
 import preppilotShot from "./assets/preppilot.png";
-import coraLogo from "./assets/cora.png";
 
 // ---------------------------------------------------------------------------
 // All portfolio content lives in this file. Empty links are hidden
@@ -115,7 +114,6 @@ export const projects = [
     sub: {
       name: "Cora",
       role: "Harvey's assistant",
-      logo: coraLogo,
       text: "Runs study and interview practice: mock interviews with a live coach and a scored report card, and is the assistant on phones. Harvey supervises it over a private link.",
       live: "https://cora-demo.cora-worker.workers.dev",
       code: "https://github.com/PushkarSingh0074/Cora",

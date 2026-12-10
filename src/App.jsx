@@ -1,3 +1,4 @@
+import CoraOrb from "./CoraOrb.jsx";
 import { useEffect, useState } from "react";
 import { profile, metrics, projects, skills, education } from "./data";
 import ProjectLogo from "./Logos";
@@ -166,7 +167,7 @@ function Project({ p, index }) {
 
           {p.sub && (
             <div className="sub">
-              <img src={p.sub.logo} alt="" className="sub-logo" />
+              <CoraOrb size={64} />
               <div>
                 <p className="sub-title">
                   <b>{p.sub.name}</b> <span>{p.sub.role}</span>
