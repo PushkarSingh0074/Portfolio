@@ -184,7 +184,7 @@ function Project({ p, index }) {
             )}
             {code && (
               <a href={code} className="btn btn-small" target="_blank" rel="noreferrer">
-                Source <Arrow />
+                {p.links.codeLabel || "Source"} <Arrow />
               </a>
             )}
             {note && <span className="link-note">{note}</span>}
