@@ -117,6 +117,26 @@ export const projects = [
       text: "Runs study and interview practice: mock interviews with a live coach and a scored report card, and is the assistant on phones. Harvey supervises it over a private link.",
       live: "https://cora-demo.cora-worker.workers.dev",
       code: "https://github.com/PushkarSingh0074/Cora",
+      problem:
+        "Interview practice and exam prep tools rarely talk back: question banks don't follow up on a vague answer, don't measure how you speak, and study apps can't also run your day.",
+      approach: [
+        "A spoken mock interview: one question at a time, follow-ups on vague answers, a live answer coach that rates each answer 1 to 5 with one tip.",
+        "A strict report card: pace, filler words and stutters measured in code; content, clarity, structure and confidence scored under a rubric where average is 5 out of 10.",
+        "Study help for any exam: simple explanations, one-question-at-a-time quizzes and dated study plans.",
+        "Daily brief, music, reminders, notes, Gmail and Calendar, and the study website's numbers, by voice or text.",
+      ],
+      engineering: [
+        "Cloud brain on Cloudflare (Workers, Durable Objects, D1) with a web app, PC tray app, Android app with widget and bubble, and a Telegram bot.",
+        "A model router across free providers (Groq, Gemini, Cerebras, OpenRouter, Workers AI) with health scores, cooldowns and a private lane.",
+        "Risk levels decided by code, approval cards for sending or publishing, encrypted backups and an audit log.",
+        "Harvey supervises Cora over a private service binding; wrong keys are refused, logged and rate-limited.",
+      ],
+      pipeline: ["Voice / text", "Instant answers", "Lane + tools", "Model router", "Agent loop", "Approval gate", "Reply + voice"],
+      stack: {
+        Cloud: ["Cloudflare Workers", "Durable Objects", "D1", "KV"],
+        Models: ["Groq (Whisper)", "Gemini", "Cerebras", "Workers AI"],
+        Apps: ["React", "Tauri (Rust)", "Android (Kotlin)", "Telegram"],
+      },
     },
   },
   {

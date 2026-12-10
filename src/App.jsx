@@ -1,4 +1,5 @@
 import CoraOrb from "./CoraOrb.jsx";
+import { useCycle } from "./HarveyRing.jsx";
 import { useEffect, useState } from "react";
 import { profile, metrics, projects, skills, education } from "./data";
 import ProjectLogo from "./Logos";
@@ -135,6 +136,92 @@ function Pipeline({ steps }) {
   );
 }
 
+function ProjectBody({ p }) {
+  return (
+    <>
+      <Pipeline steps={p.pipeline} />
+
+      <div className="project-body">
+        <div className="project-text">
+          <h4>Problem</h4>
+          <p>{p.problem}</p>
+
+          <h4>Approach</h4>
+          <ul>
+            {p.approach.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+
+          <h4>Engineering</h4>
+          <ul>
+            {p.engineering.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+
+        <aside className="stack" aria-label={`${p.title} technology stack`}>
+          <h4>Full stack</h4>
+          <dl>
+            {Object.entries(p.stack).map(([group, items]) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd>
+                  {items.map((t) => (
+                    <span key={t} className="tag">
+                      {t}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+const CORA_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["approval", 2500]];
+
+function SubAgent({ s }) {
+  const [open, setOpen] = useState(false);
+  const state = useCycle(CORA_STEPS);
+  const id = `sub-${s.name.toLowerCase()}-details`;
+  return (
+    <div className={`sub${open ? " sub-open" : ""}`}>
+      <div className="sub-head">
+        <div className="sub-orb">
+          <CoraOrb state={state} size={64} />
+          <span className="sub-state">{state}</span>
+        </div>
+        <div>
+          <p className="sub-title">
+            <b>{s.name}</b> <span>{s.role}</span>
+          </p>
+          <p className="sub-text">{s.text}</p>
+          <p className="sub-links">
+            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+              {open ? "Less" : "Details"}
+              <svg className="chev" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <a href={s.live} target="_blank" rel="noreferrer">Live demo <Arrow /></a>
+            <a href={s.code} target="_blank" rel="noreferrer">Showcase <Arrow /></a>
+          </p>
+        </div>
+      </div>
+      <div className="sub-details" id={id} inert={!open}>
+        <div className="sub-details-inner">
+          <ProjectBody p={{ ...s, title: s.name }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Project({ p, index }) {
   const [open, setOpen] = useState(false);
   const { live, code, note } = p.links;
@@ -165,21 +252,7 @@ function Project({ p, index }) {
             ))}
           </ul>
 
-          {p.sub && (
-            <div className="sub">
-              <CoraOrb size={64} />
-              <div>
-                <p className="sub-title">
-                  <b>{p.sub.name}</b> <span>{p.sub.role}</span>
-                </p>
-                <p className="sub-text">{p.sub.text}</p>
-                <p className="sub-links">
-                  <a href={p.sub.live} target="_blank" rel="noreferrer">Live demo <Arrow /></a>
-                  <a href={p.sub.code} target="_blank" rel="noreferrer">Showcase <Arrow /></a>
-                </p>
-              </div>
-            </div>
-          )}
+          {p.sub && <SubAgent s={p.sub} />}
 
           <div className="project-actions">
             <button
@@ -222,46 +295,7 @@ function Project({ p, index }) {
             <img src={p.image} alt={p.imageAlt} loading="lazy" className={`shot-${p.id}`} />
           </figure>
 
-          <Pipeline steps={p.pipeline} />
-
-          <div className="project-body">
-            <div className="project-text">
-              <h4>Problem</h4>
-              <p>{p.problem}</p>
-
-              <h4>Approach</h4>
-              <ul>
-                {p.approach.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-
-              <h4>Engineering</h4>
-              <ul>
-                {p.engineering.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            </div>
-
-            <aside className="stack" aria-label={`${p.title} technology stack`}>
-              <h4>Full stack</h4>
-              <dl>
-                {Object.entries(p.stack).map(([group, items]) => (
-                  <div key={group}>
-                    <dt>{group}</dt>
-                    <dd>
-                      {items.map((t) => (
-                        <span key={t} className="tag">
-                          {t}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-          </div>
+          <ProjectBody p={p} />
         </div>
       </div>
     </article>

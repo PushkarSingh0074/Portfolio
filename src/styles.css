@@ -1243,13 +1243,6 @@ p {
   filter: drop-shadow(0 0 18px rgba(212, 160, 23, 0.35));
 }
 
-.hv svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
 .svg-spin {
   width: auto;
   height: auto;
@@ -1261,10 +1254,6 @@ p {
   transform-box: view-box;
   transform-origin: 100px 100px;
   animation: pulse 2.6s ease-in-out infinite;
-}
-
-.hv-helix {
-  animation: glow 3s ease-in-out infinite;
 }
 
 /* PrepPilot compass */
@@ -1292,7 +1281,6 @@ p {
   .wobble,
   .pulse,
   .svg-pulse,
-  .hv-helix,
   .orb-glow,
   .orb-core-light,
   .va-glow,
@@ -1305,7 +1293,7 @@ p {
 }
 
 /* Sub-agent card inside a project (Cora inside Harvey) */
-.sub { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.sub { margin: 14px 0 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .sub-logo { width: 64px; height: 64px; border-radius: 50%; flex: none; }
 .sub-title { font-size: 14px; }
 .sub-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
@@ -1313,3 +1301,22 @@ p {
 .sub-links { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; font-weight: 500; }
 .sub-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 .sub-links a:hover { border-color: var(--ink); }
+
+.sub-head { display: flex; gap: 14px; align-items: flex-start; }
+.sub-orb { display: grid; justify-items: center; gap: 3px; flex: none; }
+.sub-state { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #22b8de; }
+.sub-links { align-items: center; }
+.sub-links button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+.sub-links button:hover { border-color: var(--ink); }
+.sub-open .chev { transform: rotate(180deg); }
+.sub-details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3,.7,.2,1); }
+.sub-open .sub-details { grid-template-rows: 1fr; }
+.sub-details-inner { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.sub-open .sub-details-inner { opacity: 1; margin-top: 12px; border-top: 1px solid var(--line); }
+.sub .project-body { grid-template-columns: 1fr; gap: 18px; }
+
+/* Hologram state label under Harvey's ring */
+.hv { width: 220px; height: auto; display: grid; justify-items: center; gap: 6px; }
+.holo-label { display: grid; justify-items: center; gap: 2px; font-family: var(--mono); color: #e5b93a; }
+.holo-label b { font-size: 11px; letter-spacing: .3em; }
+.holo-label span { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: #b9a06a; }

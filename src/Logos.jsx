@@ -1,7 +1,9 @@
+import HarveyRing, { useCycle } from "./HarveyRing.jsx";
+
 // Animated brand marks ported from each project's own app:
 //  - Genesis Prep AI: the GenesisOrb (three tilted gyroscopic rings around a glass sphere)
 //  - VisionAssist AI: Logo.tsx (spinning conic border, glow pulse, scan-line sweep)
-//  - Harvey: the desktop hologram (gold reticle rings around a pulsing core, hologram.py)
+//  - Harvey: the real hologram from Harvey's app (HarveyRing.jsx), cycling through its states
 // All motion is plain CSS keyframes (see styles.css, "3D logos"), disabled for reduced motion.
 
 const GENESIS_RINGS = [
@@ -56,44 +58,17 @@ function VisionLogo() {
   );
 }
 
-function HarveyHologram() {
-  return (
-    <div className="hv float" style={{ "--float": "-6px", animationDuration: "6s" }}>
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <radialGradient id="hv-core">
-            <stop offset="0" stopColor="#fff7d6" />
-            <stop offset="0.35" stopColor="#facc15" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#facc15" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="hv-lit" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fde68a" />
-            <stop offset="0.5" stopColor="#d4a017" />
-            <stop offset="1" stopColor="#7a5a0a" />
-          </linearGradient>
-        </defs>
+const HARVEY_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["interrupted", 1300], ["sleeping", 3000]];
 
-        <circle cx="100" cy="100" r="94" fill="none" stroke="#d4a017" strokeOpacity="0.35" />
-        <g className="svg-spin spin-cw" style={{ animationDuration: "60s" }}>
-          <circle cx="100" cy="100" r="89" fill="none" stroke="#e5b93a" strokeOpacity="0.55" strokeWidth="4" strokeDasharray="1 8.3" />
-        </g>
-        <g className="svg-spin spin-ccw" style={{ animationDuration: "24s" }}>
-          <circle cx="100" cy="100" r="76" fill="none" stroke="url(#hv-lit)" strokeWidth="5" strokeLinecap="round" strokeDasharray="70 18 34 22 90 16 40 188" />
-        </g>
-        <g className="svg-spin spin-cw" style={{ animationDuration: "16s" }}>
-          <circle cx="100" cy="100" r="61" fill="none" stroke="#d4a017" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="3 7" />
-        </g>
-        <g className="svg-spin spin-ccw" style={{ animationDuration: "10s" }}>
-          <circle cx="100" cy="100" r="47" fill="none" stroke="#facc15" strokeOpacity="0.8" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="60 40 30 165" />
-        </g>
-        <circle cx="100" cy="100" r="33" fill="none" stroke="#fde68a" strokeOpacity="0.35" />
-        <g className="hv-helix" stroke="#fde68a" strokeOpacity="0.45" fill="none" strokeWidth="1.2">
-          <path d="M92 70c16 10 16 20 0 30s-16 20 0 30" />
-          <path d="M108 70c-16 10-16 20 0 30s16 20 0 30" />
-        </g>
-        <circle className="svg-pulse" cx="100" cy="100" r="24" fill="url(#hv-core)" />
-        <circle cx="100" cy="100" r="6" fill="#fffbe8" />
-      </svg>
+function HarveyHologram() {
+  const state = useCycle(HARVEY_STEPS);
+  return (
+    <div className="hv">
+      <HarveyRing state={state} size={220} />
+      <p className="holo-label" aria-live="off">
+        <b>H A R V E Y</b>
+        <span>{state}</span>
+      </p>
     </div>
   );
 }
