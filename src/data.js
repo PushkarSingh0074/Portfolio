@@ -121,10 +121,10 @@ export const projects = [
       problem:
         "Interview practice and exam prep tools rarely talk back: question banks don't follow up on a vague answer, don't measure how you speak, and study apps can't also run your day.",
       approach: [
-        "A spoken mock interview: one question at a time, follow-ups on vague answers, a live answer coach that rates each answer 1 to 5 with one tip.",
+        "A spoken mock interview that first asks the role and level, then one question about your background, then interviews for that role: one question at a time, follow-ups on vague answers, and a live coach that rates each answer 1 to 5 with one tip.",
         "A strict report card: pace, filler words and stutters measured in code; content, clarity, structure and confidence scored under a rubric where average is 5 out of 10.",
         "Study help for any exam: simple explanations, one-question-at-a-time quizzes and dated study plans.",
-        "Daily brief, music, reminders, notes, Gmail and Calendar, and the study website's numbers, by voice or text.",
+        "Daily brief, music, reminders, notes, Gmail and Calendar, and website health checks, by voice or text. The public demo checks any website for real and shows a 24-hour response-time chart.",
       ],
       engineering: [
         "Cloud brain on Cloudflare (Workers, Durable Objects, D1) with a web app, PC tray app, Android app with widget and bubble, and a Telegram bot.",
