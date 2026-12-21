@@ -80,7 +80,7 @@ export const projects = [
     year: "2026",
     accent: "#d4a017",
     summary:
-      "One assistant on every device: a cloud agent on Cloudflare's edge that talks, plays music, sets reminders, reads mail and controls the PC and phone, with approvals before any risky action. Its assistant Cora runs study and interview practice. Runs entirely on free tiers.",
+      "One assistant on every device: a cloud agent on Cloudflare's edge that talks, plays music, sets reminders, reads mail, tracks exams and controls the PC and phone, with approvals before any risky action. One switch moves it to a fully offline engine on the PC that syncs back when the internet returns. Its assistant Cora runs interview practice. Runs entirely on free tiers.",
     keyStack: ["Cloudflare Workers", "Durable Objects", "React", "Tauri (Rust)", "Android", "Groq · Gemini"],
     image: harveyShot,
     imageAlt: "Harvey's Command Center with the hologram, approvals, devices and the daily brief",
@@ -91,12 +91,13 @@ export const projects = [
       "45 agent tools and 83 native PC actions; only the tools a request needs are sent to the model, keeping prompts small and answers fast.",
       "A model router spreads work across 4 free providers with health scores, cooldowns and fallback, so it runs at zero cost.",
       "Cora, a separate sub-agent for study and interview practice, is supervised by Harvey over a private service binding.",
+      "An Offline switch runs a local engine (Qwen3 0.6B, Parakeet, Kokoro) with reminders, memory and chat synced both ways.",
     ],
     engineering: [
       "Risk levels decided by code, approval cards for sending or risky actions, TOTP device trust and encrypted chat history.",
-      "Voice: speech-to-text in about 0.5 s, a neural voice, barge-in; Insert is the talk key on the PC.",
+      "Voice: speech-to-text in about 0.5 s, a neural voice, barge-in; Insert is the talk key on the PC. The hologram shows every state, including a gold-and-rose music state.",
       "Grew out of a fully offline Python assistant (63k+ lines, 3,700+ tests) that now runs as its offline engine.",
-      "Public demo with a 10-minute, 50-request session; the PC and phone apps build in CI and update themselves.",
+      "Public demo with a 10-minute, 50-request session (every tab, sample data, a real website checker); the PC and phone apps build in CI and update themselves.",
     ],
     pipeline: ["Voice / text", "Shortcuts", "Lane + tools", "Model router", "Agent loop", "Approval gate", "PC · phone · web", "Voice reply"],
     stack: {

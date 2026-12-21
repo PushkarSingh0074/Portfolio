@@ -58,7 +58,7 @@ function VisionLogo() {
   );
 }
 
-const HARVEY_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["interrupted", 1300], ["sleeping", 3000]];
+const HARVEY_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["interrupted", 1300], ["music", 4500], ["sleeping", 3000]];
 
 function HarveyHologram() {
   const state = useCycle(HARVEY_STEPS);

@@ -20,6 +20,7 @@ export function useCycle(steps) {
 
 const GOLD = [255, 196, 64], GOLD_BRIGHT = [255, 226, 140], GOLD_WARM = [255, 212, 112];
 const AMBER = [255, 166, 58], WHITE_HOT = [255, 244, 214], ERROR_TINT = [220, 78, 58], GOLD_SLEEP = [206, 152, 52];
+const ROSE = [255, 110, 170];
 const PARAMS = {
   idle: { tint: GOLD, inten: 1, a: 5, b: -8, hz: 0.25, depth: 0.25 },
   listening: { tint: GOLD_WARM, inten: 1, a: 12, b: -18, hz: 0.7, depth: 0.35, overlay: "listening" },
@@ -29,6 +30,8 @@ const PARAMS = {
   error: { tint: ERROR_TINT, inten: 0.8, a: 0, b: 0, hz: 0.4, depth: 0.45 },
   sleeping: { tint: GOLD_SLEEP, inten: 0.58, a: 2, b: -3, hz: 0.22, depth: 0.55 },
   interrupted: { tint: WHITE_HOT, inten: 1, a: 40, b: -60, hz: 2.5, depth: 0.8, overlay: "interrupted" },
+  // Playing music: gold outside, rose inner rings, rings turning a little faster, a sound wave between them.
+  music: { tint: GOLD_BRIGHT, inner: ROSE, inten: 1, a: 9, b: -14, hz: 2, depth: 0.45, overlay: "music" },
 };
 const TAU = Math.PI * 2, RAD = Math.PI / 180, LIGHT = -55;
 const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, f))));
@@ -79,10 +82,11 @@ function buildKit(px, s) {
       g.beginPath(); g.moveTo(cx + r0 * Math.cos(ang), cx + r0 * Math.sin(ang)); g.lineTo(cx + r1 * Math.cos(ang), cx + r1 * Math.sin(ang)); g.stroke();
     }
     const inner = 42 * u;
-    glow(g, k, p.tint, A(70), 2.2, () => g.arc(cx, cx, inner, 0, TAU), 3);
-    litArc(g, cx, inner, mix(GOLD, p.tint, 0.4), A(235), 0.8 * k, 0, 360, 18, 0.45);
+    const ink = p.inner ?? p.tint; // the inner rings' colour (rose while music plays)
+    glow(g, k, ink, A(p.inner ? 120 : 70), 2.2, () => g.arc(cx, cx, inner, 0, TAU), 3);
+    litArc(g, cx, inner, p.inner ?? mix(GOLD, p.tint, 0.4), A(235), (p.inner ? 1.2 : 0.8) * k, 0, 360, 18, 0.45);
     specular(g, cx, inner, 0.8 * k, 60, A(200));
-    g.lineWidth = 0.6 * k; g.strokeStyle = rgba(p.tint, A(42)); g.beginPath(); g.arc(cx, cx, 31 * u, 0, TAU); g.stroke();
+    g.lineWidth = 0.6 * k; g.strokeStyle = rgba(ink, A(p.inner ? 90 : 42)); g.beginPath(); g.arc(cx, cx, 31 * u, 0, TAU); g.stroke();
   });
   const a = layer(px, (g) => {
     const r = 78 * u;
@@ -113,7 +117,7 @@ const pulse = (t, s, p, level) => {
   return (1 - p.depth) * 0.6 + p.depth * wave;
 };
 // A pretend voice level for listening / speaking, since there is no microphone here.
-const fakeLevel = (s, t) => (s === "listening" || s === "speaking" ? 0.35 + 0.35 * Math.abs(Math.sin(t * 5.3) * Math.sin(t * 1.7 + 0.6)) : 0);
+const fakeLevel = (s, t) => (s === "listening" || s === "speaking" || s === "music" ? 0.35 + 0.35 * Math.abs(Math.sin(t * 5.3) * Math.sin(t * 1.7 + 0.6)) : 0);
 
 export default function HarveyRing({ state = "idle", size = 220 }) {
   const cv = useRef(null);
@@ -167,6 +171,27 @@ export default function HarveyRing({ state = "idle", size = 220 }) {
         g.lineWidth = 1.6 * k;
         for (const [extra, al] of [[0, 90 + 140 * lvl], [5, 55 * lvl]]) {
           g.strokeStyle = rgba(tint, al / 255); g.beginPath(); g.arc(cx, cx, (47 + 4 * lvl + extra) * u, 0, TAU); g.stroke();
+        }
+      } else if (p.overlay === "music") {
+        // A sound wave running round the ring and a fainter echo, plus equalizer ticks on the outer dial.
+        for (const [base, amp, n, speed, w, al] of [[53, 4.2, 14, 1.6, 1.8, 0.95], [53, 2.6, 22, -2.3, 1, 0.45]]) {
+          g.lineWidth = w * k; g.strokeStyle = rgba(p.inner ?? tint, al); g.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const th = (i / 180) * TAU;
+            const env = 0.55 + 0.45 * Math.sin(th * 3 + t * 1.3) * Math.sin(t * 2.1 + th);
+            const r = (base + amp * (0.6 + 0.4 * lvl) * env * Math.sin(n * th + t * speed * 3)) * u;
+            const x = cx + r * Math.cos(th), y = cx + r * Math.sin(th);
+            if (i) g.lineTo(x, y); else g.moveTo(x, y);
+          }
+          g.closePath(); g.stroke();
+        }
+        g.lineWidth = 1.4 * k;
+        for (let i = 0; i < 48; i++) {
+          const ang = (i * 7.5 - 90) * RAD;
+          const lev = 0.5 + 0.5 * Math.sin(t * (3 + (i % 7) * 0.45) + i * 1.7);
+          const r0 = 83 * u, r1 = r0 + (1.5 + 4 * lev * (0.6 + 0.4 * lvl)) * u;
+          g.strokeStyle = rgba(tint, 0.35 + 0.5 * lev);
+          g.beginPath(); g.moveTo(cx + r0 * Math.cos(ang), cx + r0 * Math.sin(ang)); g.lineTo(cx + r1 * Math.cos(ang), cx + r1 * Math.sin(ang)); g.stroke();
         }
       }
       const coreR = (6.5 + 2.5 * lvl) * u, glowR = coreR * (1.7 + 0.8 * lvl);
