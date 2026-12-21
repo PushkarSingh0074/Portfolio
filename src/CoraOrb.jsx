@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 const TAU = Math.PI * 2;
 const CYAN = [34, 211, 255];
 const FIXED = { approval: [255, 176, 32] };
-const SPEED = { idle: 0.35, listening: 0.6, thinking: 2.2, speaking: 0.8, approval: 0.25 };
+const SPEED = { idle: 0.35, listening: 0.6, thinking: 2.2, speaking: 0.8, approval: 0.25, music: 1.0 };
+const ROSE = "255,110,170";
 const fakeLevel = (s, t) => (s === "listening" || s === "speaking" ? 0.45 + 0.4 * Math.abs(Math.sin(t * 5.3) * Math.sin(t * 1.7 + 0.6)) : 0);
 
 export default function CoraOrb({ state = "idle", size = 64 }) {
@@ -38,7 +39,9 @@ export default function CoraOrb({ state = "idle", size = 64 }) {
       const rgb = col.map(Math.round).join(",");
       const rgba = (a) => `rgba(${rgb},${Math.max(0, Math.min(1, a))})`;
       const breathe = still ? 0.5 : Math.sin(t * 1.3) * 0.5 + 0.5;
-      const dim = s === "idle" ? 0.85 + breathe * 0.15 : s === "approval" ? 0.8 + breathe * 0.2 : 1;
+      // Music has no audio level here, so the beat is synthetic (about 2 pulses a second), as in Cora's own ring.
+      const beat = still ? 0.6 : 0.55 * Math.sin(6.6 * t) ** 2 + 0.45 * Math.sin(3.1 * t + 1) ** 2;
+      const dim = s === "idle" ? 0.85 + breathe * 0.15 : s === "approval" ? 0.8 + breathe * 0.2 : s === "music" ? 0.85 + 0.15 * beat : 1;
       const pulse = s === "listening" || s === "speaking" ? L : 0;
       const R = size * 0.27 * (1 + pulse * 0.09), O = size * 0.42, lw = Math.max(0.6, size * 0.004);
 
@@ -61,6 +64,7 @@ export default function CoraOrb({ state = "idle", size = 64 }) {
           let len = size * (major ? 0.018 : 0.008);
           if (s === "listening") len += size * 0.055 * L * (0.4 + 0.6 * Math.sin(i * 1.7 + t * 9) ** 2);
           if (s === "speaking") len += size * 0.045 * L * (0.4 + 0.6 * Math.sin(i * 0.9 - t * 7) ** 2);
+          if (s === "music") len += size * 0.04 * beat * (0.25 + 0.75 * Math.abs(Math.sin(1.3 * i + 5 * t)));
           g.moveTo(cx + Math.cos(a) * (O - len), cx + Math.sin(a) * (O - len));
           g.lineTo(cx + Math.cos(a) * (O + len * 0.35), cx + Math.sin(a) * (O + len * 0.35));
         }
@@ -107,6 +111,19 @@ export default function CoraOrb({ state = "idle", size = 64 }) {
           const p = (t * 0.55 + i / 4) % 1, q = s === "speaking" ? p : 1 - p;
           g.strokeStyle = rgba((s === "speaking" ? 1 - p : p) * (0.1 + L * 0.55));
           g.beginPath(); g.arc(cx, cx, R + q * size * (0.1 + L * 0.05), 0, TAU); g.stroke();
+        }
+      }
+      if (s === "music") { // a rose sound wave between the arc trio and the dashed ring, plus a fainter echo
+        for (const [off, ph, a0, a1, w, al] of [[0, 0, 0.006, 0.014, 0.006, 0.85], [0.012, 0.9, 0.004, 0.01, 0.004, 0.3]]) {
+          const A = size * (a0 + a1 * beat), base = R * 1.24 + size * off, rot = spin * 0.3;
+          g.lineWidth = size * w; g.strokeStyle = `rgba(${ROSE},${al})`; g.beginPath();
+          for (let i = 0; i <= 160; i++) {
+            const th = (i / 160) * TAU;
+            const r = base + A * (0.6 * Math.sin(9 * th + 4 * t + ph) + 0.4 * Math.sin(14 * th - 6 * t + ph));
+            const x = cx + r * Math.cos(th + rot), y = cx + r * Math.sin(th + rot);
+            if (i) g.lineTo(x, y); else g.moveTo(x, y);
+          }
+          g.closePath(); g.stroke();
         }
       }
       const ft = t - since; // state-change flash

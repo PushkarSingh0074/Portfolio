@@ -183,7 +183,7 @@ function ProjectBody({ p }) {
   );
 }
 
-const CORA_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["approval", 2500]];
+const CORA_STEPS = [["idle", 3500], ["listening", 3500], ["thinking", 3000], ["speaking", 4000], ["approval", 2500], ["music", 4500]];
 
 function SubAgent({ s }) {
   const [open, setOpen] = useState(false);
