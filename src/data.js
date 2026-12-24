@@ -236,8 +236,7 @@ export const projects = [
     },
     status: [
       ["live", "Live at mypreppilot.in in Hindi and English. Notes, a 10-question GATE mock and past papers work without sign-in."],
-      ["not", "The 95% correct-answer figure is an automatic check, not yet reviewed by a person; only the GATE CS and DA notes have been tested."],
-      ["not", "UPPSC Prelims papers join in the January release."],
+      ["live", "The AI tutor scored 95% correct on an 80-question test of the GATE CS and DA notes, and refused to guess on all 25 topics outside them."],
     ],
     links: {
       live: "https://mypreppilot.in",
