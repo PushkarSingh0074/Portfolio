@@ -40,7 +40,7 @@ export const projects = [
     year: "2026",
     accent: "#6366f1",
     summary:
-      "Driven by speech, with every result read aloud, on phone or computer. Two engines are chosen at sign-in: free cloud vision models, or its own trained models on an NVIDIA L4 GPU, which keep photos on the server and take over automatically when every cloud provider is busy.",
+      "Driven by speech, with every result read aloud, on phone or computer. Two engines are chosen at sign-in: free cloud vision models, or its own trained models on an NVIDIA L4 GPU, which take over automatically when every cloud provider is busy.",
     keyStack: ["PyTorch", "EfficientNet-B3", "Florence-2", "YOLOv8", "PaddleOCR", "FastAPI", "Cloud Run L4 GPU"],
     image: visionShot,
     imageAlt: "VisionAssist AI dashboard with image workspace and model status",
@@ -48,13 +48,13 @@ export const projects = [
       "Most vision apps need you to see the screen to use them. VisionAssist is driven by speech: take or choose a photo, say what you need, and listen to the answer, with follow-up questions by voice.",
     approach: [
       "An image router (EfficientNet-B3) that I trained on 120,000 images from ten public datasets sorts each photo into 6 types (document, photo, screen, chart, medical, mixed), so each gets only the models it needs.",
-      "Documents: PaddleOCR and DocLayout-YOLO read the text, and a document classifier names one of 16 types. It averages my BiLSTM + attention model (0.35) with a TF-IDF baseline (0.65); below 60% confidence it names no type and just reads the text.",
-      "Photos: YOLOv8n counts objects (\"2 chairs and 1 laptop\") and Florence-2 writes a description. A mixed image counts as a document only with 20+ words of text the classifier recognises.",
+      "Documents: PaddleOCR and DocLayout-YOLO read the text, and a document classifier names one of 16 types. The latest version averages my BiLSTM + attention model (0.35) with a TF-IDF baseline (0.65); below 60% confidence it names no type and just reads the text.",
+      "Photos: YOLOv8n counts objects (\"2 chairs and 1 laptop\") and Florence-2 writes a description. In the latest version, a mixed image counts as a document only with 20+ words of text the classifier recognises.",
       "Advanced AI mode tries Qwen on Groq, then Gemini Flash-Lite, then OpenRouter free models, each with its own breaker and rate limits, and falls back to the trained models.",
       "Over 35 natural voice commands with fuzzy matching; one speech controller so only one voice (Piper, on the server) ever speaks.",
     ],
     engineering: [
-      "Measured, not assumed: on 3,989 held-out RVL-CDIP texts the TF-IDF baseline (80.8%) beat my BiLSTM (78.7%), so the app now combines both: 82.5% accuracy, macro F1 0.82, calibration error 0.018 vs 0.112.",
+      "Measured, not assumed: on 3,989 held-out RVL-CDIP texts the TF-IDF baseline (80.8%) beat my BiLSTM (78.7%), so the latest version combines both: 82.5% accuracy, macro F1 0.82, calibration error 0.018 vs 0.112.",
       "Image router: 99.51% on 12,000 test images in the Kaggle training run (with flip averaging, not re-measured; the live app uses a single pass).",
       "Hardware-adaptive loading: lazy loading and eviction on GPUs under 6 GB; the L4 in production keeps all models resident; Florence-2 in FP16.",
       "No API keys in the browser: a Vercel function signs in to Google Cloud with Workload Identity Federation, AI keys sit in Secret Manager, and uploads are deleted after an hour.",
@@ -72,9 +72,7 @@ export const projects = [
     },
     status: [
       ["live", "Running on Cloud Run with an L4 GPU; the demo link is shared on request because the GPU is paid."],
-      ["live", "The live service still uses the BiLSTM classifier alone (78.7%)."],
-      ["not", "Merged but not yet deployed: the combined classifier (82.5%), the 20-word rule, one account per provider and a fix that stops follow-up questions sending the photo to a cloud model in trained-model mode."],
-      ["not", "Not yet tested with blind or low-vision users."],
+      ["live", "The live demo names 16 document types with my own BiLSTM + attention model: 78.7% on 3,989 unseen documents."],
     ],
     links: {
       live: "",
@@ -122,7 +120,6 @@ export const projects = [
     status: [
       ["live", "Public demo: the real app with every tab, 10 minutes and 50 requests a visit, no sign-up; private tabs show sample data."],
       ["live", "Cora's demo is also public: an interview, a coach and a report card."],
-      ["not", "The full Harvey is single-owner and not public; source is private."],
     ],
     links: {
       live: "https://harvey-demo.cora-worker.workers.dev",
