@@ -207,7 +207,7 @@ export const projects = [
     year: "2026",
     accent: "#5a62e4",
     summary:
-      "A phone-first study app with past papers, notes, mock tests, a study plan and an AI tutor, starting with GATE CS and GATE DA: all 975 official questions from 2019–2026 explained. Ask a doubt and the answer shows the page it came from; if the notes don't cover it, it says so.",
+      "A phone-first study app with past papers, notes, mock tests, a study plan and an AI tutor: 12 exams live (GATE CS and DA, JEE Main, NEET UG, UPSC Prelims, SSC and RRB), 563 official past papers from 2019–2026 and 50,900+ official questions with explanations. For GATE CS and DA, all 975 official questions from 2019–2026 are explained. Ask a doubt and the answer shows the page it came from; if the notes don't cover it, it says so.",
     keyStack: ["RAG", "pgvector", "multilingual-e5", "FastAPI", "Next.js", "Supabase"],
     image: preppilotShot,
     imageAlt: "PrepPilot home page with the AI tutor citing the notes page it used",
@@ -276,8 +276,6 @@ export const education = {
   school: "Galgotias College of Engineering & Technology",
   period: "2023 — 2027",
   status: "Final (fourth) year · Graduating 2027",
-  cgpa: "6.8 / 10",
-  showCgpa: false, // set to true to display CGPA on the site
   alongside: [
     "Preparing for GATE CSE to strengthen core computer science fundamentals",
     "Designing and training CNN models on Kaggle GPU infrastructure",

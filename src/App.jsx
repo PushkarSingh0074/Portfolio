@@ -364,7 +364,6 @@ export default function App() {
               <p className="edu-school">{education.school}</p>
               <p className="muted">
                 {education.status}
-                {education.showCgpa && ` · CGPA ${education.cgpa}`}
               </p>
             </div>
             <p className="mono muted">{education.period}</p>
