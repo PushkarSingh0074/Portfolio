@@ -1320,3 +1320,37 @@ p {
 .holo-label { display: grid; justify-items: center; gap: 2px; font-family: var(--mono); color: #e5b93a; }
 .holo-label b { font-size: 11px; letter-spacing: .3em; }
 .holo-label span { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: #b9a06a; }
+
+/* ---------- What is live ---------- */
+.status {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.status li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.status-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 1px 8px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.status-live .status-label {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+}

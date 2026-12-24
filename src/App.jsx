@@ -252,6 +252,17 @@ function Project({ p, index }) {
             ))}
           </ul>
 
+          {p.status && (
+            <ul className="status" aria-label={`${p.title}: what is live`}>
+              {p.status.map(([kind, text]) => (
+                <li key={text} className={`status-${kind}`}>
+                  <span className="status-label">{kind === "live" ? "Live" : "Not yet"}</span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          )}
+
           {p.sub && <SubAgent s={p.sub} />}
 
           <div className="project-actions">
@@ -323,7 +334,7 @@ export default function App() {
       <main>
         <Hero />
 
-        <Section id="work" label="Selected work" title="Three systems, end to end">
+        <Section id="work" label="Selected work" title="Four systems, end to end">
           <div className="projects">
             {projects.map((p, i) => (
               <Project key={p.id} p={p} index={i} />
